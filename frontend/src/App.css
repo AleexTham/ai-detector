@@ -1,0 +1,106 @@
+:root {
+  --bg-color: #1a1a1a;
+  --card-bg: #2d2d2d;
+  --text-color: #ffffff;
+  --accent: #646cff;
+  --real: #2ecc71;
+  --fake: #e74c3c;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: Inter, system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  text-align: center;
+}
+
+h1 { margin-bottom: 0.5rem; }
+p { color: #aaa; margin-bottom: 2rem; }
+
+.hidden-input { display: none; }
+.upload-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--card-bg);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+.upload-btn:hover { background-color: var(--accent); }
+
+.preview-card {
+  margin-top: 2rem;
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.image-preview {
+  width: 100%;
+  border-radius: 8px;
+  max-height: 400px;
+  object-fit: contain;
+}
+
+.analyze-btn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 12px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.analyze-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.result-card {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  animation: popIn 0.3s ease-out;
+}
+
+.result-card.real { background-color: rgba(46, 204, 113, 0.2); border: 2px solid var(--real); }
+.result-card.fake { background-color: rgba(231, 76, 60, 0.2); border: 2px solid var(--fake); }
+
+.bar-bg {
+  background: rgba(0,0,0,0.3);
+  height: 10px;
+  border-radius: 5px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background-color: white;
+  transition: width 1s ease-in-out;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  color: #ccc;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

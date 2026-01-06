@@ -1,0 +1,11 @@
+venv/
+image-detector/data/
+**/data/
+# Python junk
+__pycache__/
+*.pyc
+backend/venv/
+
+# Node junk
+node_modules/
+dist/
